@@ -301,9 +301,14 @@ footer{text-align:center;padding:16px;font-size:13px;letter-spacing:.2em;color:#
 .admtoast.on{opacity:1}
 
 .fab{position:fixed;right:max(14px,calc(50vw - 240px + 14px));bottom:18px;z-index:60;width:44px;height:44px;border-radius:50%;background:rgba(75,103,51,.88);color:#fff;border:0;font-size:20px;display:none;cursor:pointer}
+
+.music-toggle{position:fixed;left:max(14px,calc(50vw - 240px + 14px));bottom:18px;z-index:65;width:44px;height:44px;border-radius:50%;background:rgba(75,103,51,.92);color:#fff;border:1px solid rgba(255,255,255,.55);font-size:22px;cursor:pointer;box-shadow:0 3px 12px #0002;display:none;align-items:center;justify-content:center}
+.music-toggle[hidden]{display:none}
 </style>
 </head>
 <body class="locked">
+<audio id="weddingMusic" src="ngay-chung-doi.mp3" loop preload="none"></audio>
+<button id="musicToggle" class="music-toggle" type="button" aria-label="Phát nhạc" aria-pressed="false" title="Ngày Chung Đôi · Văn Mai Hương" hidden>♪</button>
 
 <div class="backdrop"></div>
 
@@ -589,11 +594,37 @@ else{tl0.textContent='Đón khách từ 17 giờ 00';}
 
 
 
+const weddingMusic=document.getElementById('weddingMusic');
+const musicToggle=document.getElementById('musicToggle');
+const musicAdmin=()=>/^#(admin|quanly)$/i.test(location.hash)||document.getElementById('adm').classList.contains('show');
+let musicOpened=false;
+function syncMusic(){
+  const blocked=musicAdmin();
+  if(blocked)weddingMusic.pause();
+  musicToggle.hidden=blocked||!musicOpened;
+  musicToggle.style.display=blocked||!musicOpened?'none':'flex';
+  const playing=!weddingMusic.paused;
+  musicToggle.textContent=playing?'♫':'♪';
+  musicToggle.setAttribute('aria-label',playing?'Tắt nhạc':'Phát nhạc');
+  musicToggle.setAttribute('aria-pressed',String(playing));
+}
+function playWeddingMusic(){
+  if(musicAdmin())return;
+  weddingMusic.volume=.65;
+  weddingMusic.play().catch(()=>syncMusic());
+}
+musicToggle.addEventListener('click',()=>{if(weddingMusic.paused)playWeddingMusic();else weddingMusic.pause()});
+weddingMusic.addEventListener('play',syncMusic);
+weddingMusic.addEventListener('pause',syncMusic);
+addEventListener('hashchange',syncMusic);
+new MutationObserver(syncMusic).observe(document.getElementById('adm'),{attributes:true,attributeFilter:['class']});
+syncMusic();
+
 const cover=document.getElementById('cover'),envx=document.getElementById('envx');
 function openCard(){cover.classList.add('gone');document.body.classList.remove('locked');window.scrollTo(0,0);setTimeout(()=>cover.remove(),1200)}
 let opening=false;
 function startOpen(){
-  if(opening)return;opening=true;cover.classList.add('go');
+  if(opening)return;opening=true;musicOpened=true;syncMusic();playWeddingMusic();cover.classList.add('go');
   setTimeout(openCard,250);
 }
 cover.addEventListener('click',startOpen);
