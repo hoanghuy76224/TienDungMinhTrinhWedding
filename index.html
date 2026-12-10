@@ -33,7 +33,6 @@ body.locked{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
 .backdrop{position:fixed;inset:0;background:var(--blush);filter:blur(40px);opacity:.6;z-index:-1}
 
-.preview{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(75,103,51,.85);color:#fff;font:600 11px/1 'Lora','Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;padding:6px 14px;border-radius:0 0 10px 10px;pointer-events:none;white-space:nowrap}
 
 /* ============ COVER: bao thư xanh ============ */
 #cover{position:fixed;inset:0;z-index:100;background:#e6e5e3;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity 1s ease,visibility 0s linear 1s;-webkit-tap-highlight-color:transparent}
@@ -307,7 +306,6 @@ footer{text-align:center;padding:16px;font-size:13px;letter-spacing:.2em;color:#
 <body class="locked">
 
 <div class="backdrop"></div>
-<div class="preview" id="previewBar">Bản xem thử · Dino Wedding Service</div>
 
 <!-- ===== COVER: bao thư xanh ===== -->
 <div id="cover">
@@ -568,14 +566,12 @@ footer{text-align:center;padding:16px;font-size:13px;letter-spacing:.2em;color:#
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* ====== CẤU HÌNH ====== */
-const PREVIEW = true;          // false khi khách đã thanh toán -> ẩn dòng bản xem thử
 const PARTY_TIME = '';         // vd '11:00' khi có giờ đón khách
 const FIREBASE_CONFIG = {apiKey:"AIzaSyDKojhw5-SFWukGSN_oSjw5vxJngrfIogo",authDomain:"vo-iu-dino-848d2.firebaseapp.com",projectId:"vo-iu-dino-848d2",storageBucket:"vo-iu-dino-848d2.firebasestorage.app",messagingSenderId:"879023470388",appId:"1:879023470388:web:ecc9128f6f280b26249761"};
 const COL_RSVP = 'rsvp_tiendungminhtrinh';
 const ADMIN_PIN = '2';         // mật khẩu vào #admin, đổi số ở đây
 /* ====================== */
 
-if(!PREVIEW) document.getElementById('previewBar').remove();
 
 // tên khách ?to=Tên
 const qp=new URLSearchParams(location.search);
